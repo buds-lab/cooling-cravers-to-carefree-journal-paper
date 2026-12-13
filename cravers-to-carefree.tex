@@ -73,12 +73,13 @@
 
 \begin{abstract}
 Thermal comfort in buildings has long been described through physiological and heat-balance models, yet how people actually seek, avoid, and use cooling varies more than those models predict, especially in warm climates where air conditioning is pervasive.
-This paper asks whether individuals can be grouped by their thermal-preference behavior, using a longitudinal smartwatch micro-survey deployment in Singapore built on the open-source Cozie platform.
+This paper asks whether individuals can be grouped by their thermal-preference behavior, using a longitudinal smartwatch micro-survey deployment in Singapore.
 The analysis draws on 9{,}358 geolocated thermal-preference responses from 104 eligible participants, each paired with a matched outdoor heat index and an environmental-control context based on how likely the occupied space is to be air-conditioned.
-Three person-level features (the rate of preferring cooler conditions, the rate of preferring warmer conditions, and the sensitivity of cooling demand to outdoor heat) are stabilized with empirical-Bayes shrinkage and clustered into four behavioral archetypes: the \emph{Craver}, the \emph{Captive}, the \emph{Conventional}, and the \emph{Carefree}.
+The rate of preferring cooler conditions, the rate of preferring warmer conditions, and the sensitivity of cooling demand to outdoor heat are three person-level features stabilized with empirical-Bayes shrinkage.
+These features are then clustered into four behavioral archetypes: the \emph{Craver}, the \emph{Captive}, the \emph{Conventional}, and the \emph{Carefree}.
 Cluster-bootstrap analysis shows that only the \emph{Conventional} group's cooling demand rises with outdoor heat, although every group except the \emph{Craver} asks for cooling less often in spaces likely to be air-conditioned.
 The \emph{Craver} keeps asking for cooling whatever the heat or setting, the \emph{Carefree} seldom do even outdoors in above-median heat, and the \emph{Captive} report being too cold far more often than anyone else.
-The groups are stable under clustering perturbations and are not explained by wearable physiology or by most stable personal traits; only personality openness shows a moderate association.
+The groups are stable under clustering perturbations and are not explained by wearable physiology or by most stable personal traits with only personality openness shows a moderate association.
 Thermal preference in this warm climate therefore appears to be only partly a physiological response, which argues for comfort strategies and cooling policies that let people choose among low-carbon ways of staying comfortable.
 \end{abstract}
 
@@ -132,7 +133,7 @@ Behind these forces sits a historical and institutional legacy in which particul
 Capturing the convergence of these physical and non-physical influences is difficult in controlled or laboratory settings, where the very context that shapes perception is stripped away.
 Observing people in their natural environments over time is one of the few ways to see how thermal experience unfolds across the varied spaces, activities, and social situations of daily life.
 Repeated in-situ reporting through ecological momentary assessment provides a practical route to these observations, recording subjective states as they occur instead of in recollection \citep{Stone1994-he}.
-The data analyzed here come from such a deployment in Singapore, which used the open-source Cozie smartwatch platform to deliver micro-surveys on an Apple Watch and record the wearer's onboard physiological signals alongside each response \citep{Tartarini2023-iu}; each response was later linked to outdoor weather.
+The data analyzed here come from such a deployment in Singapore, which used the open-source Cozie smartwatch platform to deliver micro-surveys on an Apple Watch and record the wearer's onboard physiological signals alongside each response \citep{Tartarini2023-iu} and each response was later linked to outdoor weather.
 The deployment grew out of a broader program that used smartwatch-based just-in-time adaptive interventions to nudge heat and noise mitigation in the urban environment \citep{Miller2022-dy, Miller2025-sv}, and the resulting dataset has since supported a public machine-learning competition on predicting heat and noise perception from digital-twin context \citep{Miller2023-wi, Miller2025-qu} as well as related work linking wearable reports to urban digital twins \citep{Ignatius2024-ii, Lei2026-dn}.
 Previous research characterizes this same deployment of 9{,}962 geolocated micro-survey responses from 106 participants, showing that everyday urban spaces separate most sharply along behavioral and acoustic lines and that thermal preference tracks the immediate controlled environment more than the outdoor weather \citep{Miller2026-cs}.
 That space-level characterization motivates the present study, which expands the behavioral dimension of the same dataset by shifting the unit of analysis from the space to the person.
@@ -171,20 +172,20 @@ Here the same underlying deployment is reused but analyzed at the level of the p
 \subsection{Survey measures, outdoor heat, and environmental-control context}\label{sec:measures}
 At each submission, the Cozie micro-survey presents a short battery of questions that records the participant's thermal preference and the level of nearby noise, together with conditional follow-ups on the kind of noise and earphone use, the location or space type, whether the participant is \emph{Alone} or in a \emph{Group}, and the activity being performed \citep{Miller2026-cs}.
 Figure~\ref{fig:cozie-interface} shows the two survey questions that this analysis uses as its primary components, thermal preference and location.
-The remainder of the battery, along with the linked physiological, weather, and urban-context data, is treated as outside the scope of this study.
+The remainder of the battery, along with the linked physiological, weather, and urban-context data, is treated as outside the scope of this analysis.
 The thermal-preference question asks whether a participant would prefer to be \emph{Cooler}, feel \emph{No change}, or prefer to be \emph{Warmer}, and it is answered on the watch alongside the companion question that records the category of space they occupy at that moment.
 Thermal preference is the primary behavioral outcome throughout this study because it captures the desired direction of change rather than a sensation label, which maps more directly onto the adaptive actions a person might take.
 The location question resolves each response to an everyday space type, such as home, office, classroom, transport, and outdoor settings, so that preferences can be read in the context where they were expressed.
 Figure~\ref{fig:preference-mix-and-by-space} summarizes the resulting survey composition, showing the overall balance of the three preference responses, how many surveys come from each space type, and how the preference mix shifts from one setting to another.
 To situate each response in its thermal context, each is joined to a one-hour mean outdoor heat index derived from matched local weather, which serves as an exposure proxy for the ambient conditions around the participant rather than a direct measurement of their individual microclimate.
-Because indoor spaces differ in how tightly their climate is controlled, each response is also assigned to an a-priori environmental-control context based on the likelihood that the occupied space is air-conditioned: outdoor settings are treated as having no air conditioning, home as possibly air-conditioned, offices, classrooms, and other indoor spaces as likely air-conditioned, and transport as very likely air-conditioned.
+Because indoor spaces differ in how tightly their climate is controlled, each response is also assigned to an a-priori environmental-control context based on the likelihood that the occupied space is air-conditioned: outdoor settings are treated as having no air conditioning, home as possibly air-conditioned, offices, classrooms, and other indoor spaces as likely air-conditioned, and transport as likely air-conditioned.
 This grouping makes it possible to ask whether a preference was expressed in a setting where the occupant could plausibly act on it through mechanical cooling, and it provides the control-context axis used in the mechanistic analysis that follows.
 
 
 \subsection{Participant eligibility and person-level features}\label{sec:features}
 Clustering participants requires a stable behavioral signal from each person, so the survey-level dataset is first restricted to participants who contributed enough responses on both sides of the heat range.
 Every response is labeled hot-side or cool-side relative to the cohort median of the one-hour outdoor heat index, which falls at $34.1\,^{\circ}$C, so that each participant can be summarized by how their preferences differ between warmer and cooler exposures.
-A participant qualifies for the analysis if they submitted at least 15 responses in total, with at least 5 on the hot side and at least 5 on the cool side, applied across all locations rather than the home alone.
+A participant qualifies for the analysis if they submitted at least 15 responses in total, with at least 5 on the hot side and at least 5 on the cool side, applied across all locations.
 This all-location screen retains 104 of the 106 participants (98\%) and 9{,}358 of their responses, dropping only the two participants with too few hot-side responses.
 
 For each qualifying participant, three person-level features are constructed that summarize their thermal-preference behavior.
@@ -209,9 +210,6 @@ To choose the number of archetypes without over-fitting, candidate solutions fro
 The number of archetypes to carry forward is selected by balancing silhouette cohesion against interpretability, rather than treating the silhouette optimum as definitive.
 The resulting groups are then interpreted through their standardized feature centroids and a principal-component projection of the feature space, alongside per-cluster silhouette widths that indicate how internally coherent each group is.
 Because the underlying features vary continuously, the groups are treated as descriptive behavioral summaries, not categorical types, and membership is expected to be soft near the boundaries between them.
-The number of archetypes carried forward, their standardized centroids, and their descriptive names are presented in the Results.
-
-
 
 Each archetype is then examined in its thermal and environmental context to test whether the group behaves as its feature profile implies.
 The dose-response of thermal preference to outdoor heat is examined by binning responses across the observed heat range, and preferences are compared across the a-priori environmental-control contexts, focusing on the gradient between likely air-conditioned and outdoor settings.
